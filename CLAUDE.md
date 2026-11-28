@@ -50,7 +50,7 @@ Turn work into verifiable goals ("write a failing test, then make it pass") and 
 
 | Situation | Path |
 |-----------|------|
-| New feature, several layers or a design to decide | `/dev-1-plan` → `/dev-2-tasks` → `/dev-3-run` (implements every task, QA per task, then PR) |
+| New feature, several layers or a design to decide | `/dev-1-plan` (plan, refuted) → `/dev-2-tasks` (tasks, refuted) → `/dev-3-run` (implements every task, QA per task, then PR) |
 | Bug fix or small isolated change | `/fix` (own branch, verify, PR) |
 | Consistency review of an area | `/audit` |
 | Re-run QA on one task | `/dev-4-qa <task>` |
@@ -60,6 +60,8 @@ Turn work into verifiable goals ("write a failing test, then make it pass") and 
   `/audit` get their own PR. Run the `git-conventions` skill before any branch, commit or PR.
 - QA runs in the **`qa` subagent** (`.claude/agents/qa.md`): independent, re-executes everything,
   never trusts the implementer's evidence.
+- Plans and task series are refuted by the **`refuter` subagent** (`.claude/agents/refuter.md`) before
+  approval: independent, it tries to prove the design wrong; its objections are fixed or answered.
 - Plans: `docs/plans/`. Tasks: `docs/tasks/` (index in `docs/tasks/INDEX.md`).
   Evidence: `docs/tasks/evidence/` (git-ignored, local proof only).
 - Project memory: `MEMORY.md` (see the `memory-conventions` skill).

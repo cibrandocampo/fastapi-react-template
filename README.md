@@ -86,20 +86,24 @@ Every variable, HTTPS and backups: [docs/configuration.md](docs/configuration.md
 `CLAUDE.md` sets the ground rules and `.claude/` holds the workflow:
 
 ```
-/dev-1-plan → /dev-2-tasks → /dev-3-run → /dev-4-qa → /push      a feature, planned and QA'd per task
+/dev-1-plan → /dev-2-tasks → /dev-3-run → /dev-4-qa → /push      a feature: planned, refuted, built, QA'd per task
 /fix → /push                                                      a small fix
 /audit <area>                                                     a consistency review
 ```
 
-Only want the Claude setup for an existing project? Copy `CLAUDE.md`, `MEMORY.md` and `.claude/`,
-keep the generic skills (`git-conventions`, `test-discipline`, `memory-conventions`, `frontend-design`,
-`modern-web-guidance`, `security-audit`) and rewrite the stack skills (`architecture`, `api-design`,
-`backend-patterns`, `frontend-patterns`, `security`, `ci`, `dev-workflow`) for that codebase.
+The setup is part of the template, made for this stack and kept in step with its code. It can also
+serve a project that does not start from the template: its workflow (`CLAUDE.md`, `.claude/commands/`,
+`.claude/agents/`) and the generic skills (`git-conventions`, `test-discipline`, `memory-conventions`,
+`frontend-design`, `modern-web-guidance`, `security-audit`) carry over as they are; the stack skills
+(`architecture`, `api-design`, `backend-patterns`, `frontend-patterns`, `security`, `ci`,
+`dev-workflow`) describe this codebase and have to be written again for another one.
 
 Plans live in `docs/plans/`, tasks and their QA verdicts in `docs/tasks/`. The skills
 (`architecture`, `api-design`, `backend-patterns`, `frontend-patterns`, `security`, `dev-workflow`,
 `test-discipline`, `ci`, `git-conventions`, `memory-conventions`, plus `frontend-design`, `modern-web-guidance` and
-`security-audit`) describe this stack; QA runs as a separate agent (`.claude/agents/qa.md`).
+`security-audit`) describe this stack. Two agents work apart from the implementer: `refuter`
+(`.claude/agents/refuter.md`) tries to prove plans and tasks wrong before they are built, and `qa`
+(`.claude/agents/qa.md`) re-runs every check after.
 
 The principles behind it:
 
@@ -130,8 +134,9 @@ Every feature goes through the same process:
    assumed (`/dev-1-plan`).
 2. **Planning**: a plan in `docs/plans/` (design, decisions, scope), split into self-contained tasks
    in `docs/tasks/` (`/dev-2-tasks`).
-3. **Refuting**: the plan and each task are challenged before any code: assumptions checked against
-   the code and the docs, alternatives weighed, risks named.
+3. **Refuting**: before any code, an independent `refuter` agent tries to prove the plan and the tasks
+   wrong (assumptions checked against the code and the docs, failure modes, simpler alternatives);
+   each objection is fixed or answered in the plan.
 4. **Build**: one task at a time, one commit per task, one branch per plan (`/dev-3-run`).
 5. **QA**: an independent QA agent re-runs every check from scratch and returns the task until it
    passes (`/dev-4-qa`).
