@@ -9,12 +9,14 @@ updates:
     directory: /backend
     schedule:
       interval: weekly
+    assignees: ["cibrandocampo"]
     open-pull-requests-limit: 5
 
   - package-ecosystem: npm
     directory: /frontend
     schedule:
       interval: weekly
+    assignees: ["cibrandocampo"]
     open-pull-requests-limit: 5
     ignore:
       # eslint-plugin-jsx-a11y 6.x accepts ESLint ≤ 9; drop this once it supports 10.
@@ -34,11 +36,13 @@ updates:
     directory: /e2e
     schedule:
       interval: weekly
+    assignees: ["cibrandocampo"]
 
   - package-ecosystem: docker
     directories: ["/", "/dev", "/e2e"]
     schedule:
       interval: weekly
+    assignees: ["cibrandocampo"]
     groups:
       images:
         patterns: ["*"]
@@ -47,6 +51,7 @@ updates:
     directories: ["/", "/dev", "/e2e"]
     schedule:
       interval: weekly
+    assignees: ["cibrandocampo"]
     groups:
       services:
         patterns: ["*"]
@@ -55,3 +60,4 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    assignees: ["cibrandocampo"]
