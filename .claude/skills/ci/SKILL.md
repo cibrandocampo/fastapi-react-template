@@ -52,10 +52,11 @@ Pushes only when **all** hold: secrets `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN
   credentials or without a release.
 - `sync-disposable-email-domains.yml` (Sundays, manual too): refreshes the blocked-domain list and opens
   a PR when it changed.
-- `dependabot.yml`: weekly PRs for pip (then run `make lock` on the branch: requirements are hashed),
-  npm (frontend, e2e), Dockerfiles, compose images (one grouped PR across `/`, `dev/`, `e2e/`) and
-  actions; ESLint majors are held until eslint-plugin-jsx-a11y supports them. Bump the Playwright image in
-  `e2e/Dockerfile` together with `@playwright/test`.
+- `dependabot.yml`: one weekly PR for the whole repository (multi-ecosystem group), assigned to the
+  maintainer: pip (run `make lock` on the branch if a lock file is out of step: requirements are hashed),
+  npm (frontend, e2e), Dockerfiles, compose images and actions; ESLint majors are held until
+  eslint-plugin-jsx-a11y supports them. Check that the Playwright image in `e2e/Dockerfile` and
+  `@playwright/test` moved to the same version.
 
 ## Changing workflows
 

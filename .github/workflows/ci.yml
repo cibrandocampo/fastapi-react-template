@@ -79,7 +79,7 @@ jobs:
         run: >-
           docker run --rm -e HOME=/tmp -e NPM_CONFIG_UPDATE_NOTIFIER=false
           -v "$PWD:/repo" -w /repo node:26-alpine
-          npx -y prettier@3.10.1 --config frontend/.prettierrc.json --check
+          npx -y prettier@3.10.3 --config frontend/.prettierrc.json --check
           'e2e/**/*.{js,json}' '!e2e/package-lock.json'
 
   audit:

@@ -1,63 +1,56 @@
-# Weekly dependency update PRs. Backend requirements are pip-compiled with hashes: when Dependabot
-# bumps requirements.in-pinned packages, regenerate the lock files with `make lock` on that branch.
-# Images used in several directories come in one PR (a group spans the directories), so a version
-# never lands in production without dev and the end-to-end stack. A major Postgres bump needs the
-# dump and restore in docs/configuration.md on existing deployments.
+# One weekly dependency update PR for the whole repository. Every entry joins the multi-ecosystem group
+# `weekly` with all its dependencies (`patterns: ["*"]`), so the PR carries every update at once and CI
+# checks them together.
+#
+# - Backend requirements are pip-compiled with hashes: if Dependabot leaves a lock file out of step, run
+#   `make lock` on the PR's branch.
+# - The Playwright runner image (e2e/Dockerfile) and @playwright/test (e2e) must have the same version:
+#   in separate PRs the end-to-end tests of both failed. Check both moved when either does.
+# - Prettier is also pinned by hand in the Makefile and ci.yml (end-to-end specs): move it with the
+#   frontend's.
+# - A major Postgres bump needs the dump and restore in docs/configuration.md on existing deployments.
+# - If one update breaks CI, fix it on the PR's branch or add an `ignore` for it here.
 version: 2
+
+multi-ecosystem-groups:
+  weekly:
+    schedule:
+      interval: weekly
+    assignees: ["cibrandocampo"]
+
 updates:
   - package-ecosystem: pip
     directory: /backend
-    schedule:
-      interval: weekly
-    assignees: ["cibrandocampo"]
-    open-pull-requests-limit: 5
+    patterns: ["*"]
+    multi-ecosystem-group: weekly
 
   - package-ecosystem: npm
     directory: /frontend
-    schedule:
-      interval: weekly
-    assignees: ["cibrandocampo"]
-    open-pull-requests-limit: 5
+    patterns: ["*"]
+    multi-ecosystem-group: weekly
     ignore:
       # eslint-plugin-jsx-a11y 6.x accepts ESLint ≤ 9; drop this once it supports 10.
       - dependency-name: "eslint"
         update-types: ["version-update:semver-major"]
       - dependency-name: "@eslint/js"
         update-types: ["version-update:semver-major"]
-    groups:
-      mantine:
-        patterns: ["@mantine/*"]
-      react:
-        patterns: ["react", "react-dom", "react-router"]
-      lint-and-test:
-        patterns: ["eslint*", "@eslint/*", "prettier", "vitest", "@vitest/*", "@testing-library/*"]
 
   - package-ecosystem: npm
     directory: /e2e
-    schedule:
-      interval: weekly
-    assignees: ["cibrandocampo"]
+    patterns: ["*"]
+    multi-ecosystem-group: weekly
 
   - package-ecosystem: docker
     directories: ["/", "/dev", "/e2e"]
-    schedule:
-      interval: weekly
-    assignees: ["cibrandocampo"]
-    groups:
-      images:
-        patterns: ["*"]
+    patterns: ["*"]
+    multi-ecosystem-group: weekly
 
   - package-ecosystem: docker-compose
     directories: ["/", "/dev", "/e2e"]
-    schedule:
-      interval: weekly
-    assignees: ["cibrandocampo"]
-    groups:
-      services:
-        patterns: ["*"]
+    patterns: ["*"]
+    multi-ecosystem-group: weekly
 
   - package-ecosystem: github-actions
     directory: /
-    schedule:
-      interval: weekly
-    assignees: ["cibrandocampo"]
+    patterns: ["*"]
+    multi-ecosystem-group: weekly
